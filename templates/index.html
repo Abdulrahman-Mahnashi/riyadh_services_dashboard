@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Riyadh Services Dashboard') }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <h1>{{ _('Commercial Services in Riyadh – 2024') }}</h1>
+
+  <div id="cat-chart"></div>
+  <div id="muni-chart"></div>
+</section>
+
+<script>
+  // charts قادمة من بايثون ككائنات وتم تحويلها JSON عبر tojson
+  const charts = {{ charts | tojson }};
+  Plotly.newPlot('cat-chart', charts.cat.data, charts.cat.layout);
+  Plotly.newPlot('muni-chart', charts.muni.data, charts.muni.layout);
+</script>
+{% endblock %}

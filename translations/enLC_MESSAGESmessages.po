@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Riyadh Services Dashboard"
+msgstr "Riyadh Services Dashboard"
+
+msgid "Commercial Services in Riyadh – 2024"
+msgstr "Commercial Services in Riyadh – 2024"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "Sub-municipality"
+msgstr "Sub-municipality"
+
+msgid "Count"
+msgstr "Count"

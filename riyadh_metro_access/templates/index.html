@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>وصول الخدمات - مترو الرياض</title>
+  <style>
+    body{margin:0;font-family:sans-serif;background:#f7f8fa}
+    .bar{padding:10px;background:#fff;text-align:center;box-shadow:0 1px 4px #ccc}
+    .stat{margin:0 12px;font-weight:600;font-size:15px}
+    .ctrl{margin-right:20px}
+    #map{width:100%;height:92vh}
+    input[type=range]{accent-color:#c00;width:180px}
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <span class="ctrl">
+      نصف القطر:
+      <input type="range" id="rad" min="300" max="800" step="100"
+             value="{{ radius }}"
+             oninput="rval.textContent=this.value+' م'"
+             onchange="location.search='?r='+this.value">
+      <span id="rval">{{ radius }} م</span>
+    </span>
+
+    <span class="stat">
+      المدارس المخدومة: {{ stats.served_schools }} / {{ stats.total_schools }}
+      ({{ stats.pct_schools }}٪)
+    </span>
+    <span class="stat">
+      المستشفيات المخدومة: {{ stats.served_hospitals }} /
+      {{ stats.total_hospitals }} ({{ stats.pct_hospitals }}٪)
+    </span>
+  </div>
+
+  <div id="map">{{ map_html|safe }}</div>
+</body>
+</html>
